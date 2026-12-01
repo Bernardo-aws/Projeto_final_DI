@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gear Nest — O hub definitivo para sua paixão por carros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <!-- Folha de estilos principal separada -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       VISÃO 1: PÁGINA INICIAL (Landing Page)
+       ========================================================================== -->
+  <div id="view-home" data-view="home">
+    <header class="top-nav">
+      <a href="#inicio" class="brand-link" aria-label="Gear Nest Início" onclick="goHome(event)">
+        <span data-logo></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#carrossel">Carrossel</a>
+        <a href="#proposito">O Hub</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#comparador" onclick="goComparador(event)">Comparador</a>
+        <a href="#timeline" onclick="goTimeline(event)">Linha do Tempo</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-theme theme-toggle" type="button">Tema</button>
+        <a href="#timeline" class="btn-secondary" onclick="goTimeline(event)">Linha do Tempo</a>
+        <a href="#comparador" class="btn-secondary" onclick="goComparador(event)">Comparador</a>
+        <a href="#cartas" class="btn-primary" onclick="goCartas(event)">Abrir Garagem →</a>
+      </div>
+    </header>
+
+    <!-- TOPO DA PÁGINA: LOGO GRANDE + CARROSSEL 3D COVERFLOW AMPLIADO -->
+    <section class="top-showcase" id="inicio">
+      <div class="top-logo-hero">
+        <div data-logo></div>
+        <p class="top-logo-subtitle"><b>GearNest</b>: o hub definitivo para a sua paixão por carros</p>
+      </div>
+
+      <div id="carrossel">
+        <div class="coverflow-stage" id="stage" aria-roledescription="carrossel"></div>
+
+        <div class="carousel-footer-bar">
+          <span class="scroll-hint">Use o scroll sobre o carro central ou clique nas laterais</span>
+          <div class="cf-dots" id="cf-dots"></div>
+          <div class="carousel-controls">
+            <button class="c-btn" id="prevBtn" type="button" aria-label="Anterior">←</button>
+            <button class="c-btn" id="nextBtn" type="button" aria-label="Próximo">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APRESENTAÇÃO, PROPÓSITO E FUNCIONALIDADES -->
+    <section class="hub-section" id="proposito">
+      <div class="hub-intro reveal">
+        <div class="hero-badge"><span></span> Plataforma Automotiva em Evolução</div>
+        <h1>O universo automotivo reunido em <em>um só lugar</em>.</h1>
+        <p>
+          Um espaço feito para entusiastas explorarem fichas técnicas, histórias marcantes e raridades do mundo automotivo — dos clássicos populares de rua aos hipercarros mais exclusivos já construídos.
+        </p>
+        <div class="hero-cta">
+          <a href="#cartas" class="btn-primary" onclick="goCartas(event)">Explorar Cartas Colecionáveis →</a>
+          <a href="#funcionalidades" class="btn-secondary">Ver Funcionalidades</a>
+        </div>
+      </div>
+
+      <div class="purpose-box reveal">
+        <div>
+          <h2>Nosso propósito</h2>
+          <p>
+            O <strong>Gear Nest</strong> nasceu com o objetivo de centralizar a cultura automotiva em um só lugar: organizado, visual e direto ao ponto. Estamos construindo o hub módulo por módulo, começando pela experiência interativa de coleção e catalogação de veículos a combustão e elétricos.
+          </p>
+        </div>
+        <a href="#cartas" class="btn-secondary" onclick="goCartas(event)">Ir para a coleção</a>
+      </div>
+
+      <div id="funcionalidades">
+        <div class="section-head">
+          <h2>Funcionalidades do Hub</h2>
+          <p>Confira o que já está no ar e o que está na linha de montagem.</p>
+        </div>
+
+        <div class="features-grid">
+          <a href="#cartas" class="feat-card active reveal" onclick="goCartas(event)">
+            <span class="feat-status live">● Disponível agora</span>
+            <h3>Garagem de Cartas Colecionáveis</h3>
+            <p>
+              Explore 64 cartas divididas entre <strong>Combustão</strong> e <strong>Elétricos</strong>, organizadas em 4 níveis de raridade (Comum, Raro, Épico e Lendário). Pesquise modelos, inspecione fichas técnicas completas e faça upload das suas próprias fotos em cada carta.
+            </p>
+            <div class="feat-cta">Acessar cartas agora <span>→</span></div>
+          </a>
+
+          <a href="#comparador" class="feat-card active reveal" onclick="goComparador(event)">
+            <span class="feat-status live">● Disponível agora</span>
+            <h3>Comparador de Performance</h3>
+            <p>
+              Digite o nome de qualquer modelo para o sistema identificar automaticamente o carro e comparar potência, torque, peso, velocidade máxima e aceleração 0–100 km/h lado a lado.
+            </p>
+            <div class="feat-cta">Comparar carros agora <span>→</span></div>
+          </a>
+
+          <a href="#timeline" class="feat-card active reveal" onclick="goTimeline(event)">
+            <span class="feat-status live">● Disponível agora</span>
+            <h3>Linha do Tempo Automotiva</h3>
+            <p>
+              Viaje pelas décadas e descubra as grandes revoluções de motorização — do primeiro motor a combustão de 1886 aos turbos, comandos variáveis, híbridos de F1 e motores elétricos extremos.
+            </p>
+            <div class="feat-cta">Explorar evolução dos motores <span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div data-logo></div>
+          <div class="footer-copy">
+            <strong>Gear Nest</strong><br>
+            O hub definitivo para a sua paixão por carros.
+          </div>
+        </div>
+        <a href="#cartas" class="btn-primary" onclick="goCartas(event)">Entrar na Garagem →</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       VISÃO 2: GARAGEM DE CARTAS COLECIONÁVEIS
+       ========================================================================== -->
+  <div id="view-cartas" data-view="cartas" hidden>
+    <div class="app">
+      <nav class="side" aria-label="Classes" id="side"></nav>
+      <header class="top">
+        <a href="#inicio" class="logo-home-link" title="Voltar para a página inicial" onclick="goHome(event)">
+          <h1 id="top-logo" data-logo></h1>
+        </a>
+        <p class="tagline"><b>GearNest</b>: o hub definitivo para a sua paixão por carros</p>
+        <input id="q" type="search" placeholder="Buscar carro, país, ano ou classe" aria-label="Buscar">
+        <button class="theme" type="button" onclick="goHome(event)">← Voltar ao Início</button>
+        <button class="theme theme-toggle" id="theme" type="button">Tema</button>
+      </header>
+      <main id="main"></main>
+    </div>
+
+    <div class="ov" id="ov" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+        <button class="close" id="close" type="button">Fechar</button>
+        <div id="mc" style="display:contents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VISÃO 3: COMPARADOR DE PERFORMANCE INTELIGENTE
+       ========================================================================== -->
+  <div id="view-comparador" data-view="comparador" hidden>
+    <header class="top-nav">
+      <a href="#inicio" class="brand-link" aria-label="Gear Nest Início" onclick="goHome(event)">
+        <span data-logo></span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn-theme" type="button" onclick="goHome(event)">← Voltar ao Início</button>
+        <button class="btn-theme" type="button" onclick="goCartas(event)">Garagem de Cartas</button>
+        <button class="btn-theme theme-toggle" type="button">Tema</button>
+      </div>
+    </header>
+
+    <div class="comp-wrap">
+      <div class="comp-header">
+        <div class="hero-badge"><span></span> Reconhecimento Inteligente por Nome</div>
+        <h1>Comparador de Performance</h1>
+        <p>Digite o nome ou apelido de dois carros (ex: <b>GT-R R35</b>, <b>LaFerrari</b>, <b>Jesko</b>, <b>Supra MK5</b>, <b>Chiron</b>) para identificá-los e comparar cada número lado a lado.</p>
+      </div>
+
+      <div class="comp-selectors">
+        <div class="car-picker">
+          <div class="picker-label">
+            <span>Carro A (Laranja)</span>
+            <span class="picker-status" id="status-a">Identificado</span>
+          </div>
+          <input type="text" id="input-car-a" class="picker-input" placeholder="Digite o nome do 1º carro..." autocomplete="off">
+          <div class="picker-suggestions" id="sug-a" hidden></div>
+        </div>
+
+        <div class="vs-badge">VS</div>
+
+        <div class="car-picker">
+          <div class="picker-label">
+            <span>Carro B (Azul)</span>
+            <span class="picker-status" id="status-b">Identificado</span>
+          </div>
+          <input type="text" id="input-car-b" class="picker-input" placeholder="Digite o nome do 2º carro..." autocomplete="off">
+          <div class="picker-suggestions" id="sug-b" hidden></div>
+        </div>
+      </div>
+
+      <div class="comp-cards" id="comp-cards"></div>
+      <div class="comp-metrics" id="comp-metrics"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VISÃO 4: LINHA DO TEMPO AUTOMOTIVA (REVOLUÇÕES DE MOTORIZAÇÃO)
+       ========================================================================== -->
+  <div id="view-timeline" data-view="timeline" hidden>
+    <header class="top-nav">
+      <a href="#inicio" class="brand-link" aria-label="Gear Nest Início" onclick="goHome(event)">
+        <span data-logo></span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn-theme" type="button" onclick="goHome(event)">← Voltar ao Início</button>
+        <button class="btn-theme" type="button" onclick="goComparador(event)">Comparador</button>
+        <button class="btn-theme" type="button" onclick="goCartas(event)">Garagem de Cartas</button>
+        <button class="btn-theme theme-toggle" type="button">Tema</button>
+      </div>
+    </header>
+
+    <div class="tl-wrap">
+      <div class="tl-header">
+        <div class="hero-badge"><span></span> Evolução da Engenharia Mecânica & Elétrica</div>
+        <h1>Linha do Tempo das Motorizações</h1>
+        <p>Das primeiras explosões em monocilíndricos de 0,75 cv aos conjuntos híbridos de Fórmula 1 e motores elétricos de fluxo axial acima de 1.500 cv: navegue horizontalmente pelos marcos que redefiniram como os carros se movem.</p>
+      </div>
+
+      <div class="tl-controls-bar">
+        <div class="tl-filters" id="tl-filters" role="group" aria-label="Filtrar eras de motorização"></div>
+        <div class="tl-nav-btns">
+          <span class="scroll-hint">Arraste ou use o scroll para navegar →</span>
+          <button class="c-btn" id="tl-prev" type="button" aria-label="Rolar para esquerda">←</button>
+          <button class="c-btn" id="tl-next" type="button" aria-label="Rolar para direita">→</button>
+        </div>
+      </div>
+
+      <div class="timeline-scroller" id="timeline-scroller">
+        <div class="timeline-track" id="timeline-track"></div>
+      </div>
+    </div>
+
+    <!-- MODAL DE DETALHES DA ETAPA DA LINHA DO TEMPO -->
+    <div class="ov" id="tl-ov" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tl-mt">
+        <button class="close" id="tl-close" type="button">Fechar</button>
+        <div id="tl-mc" style="display:contents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script principal separado -->
+  <script src="script.js"></script>
+</body>
+</html>
