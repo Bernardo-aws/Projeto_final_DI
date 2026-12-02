@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gear Nest — O hub definitivo para sua paixão por carros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       VISÃO 0: PÁGINA DE LOGIN & CADASTRO (PERSISTENTE)
+       ========================================================================== -->
+  <div id="view-login" data-view="login" class="login-screen">
+    <div class="login-topbar">
+      <div class="brand-link" aria-label="Gear Nest">
+        <span data-logo></span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-theme theme-toggle" type="button">Tema</button>
+      </div>
+    </div>
+
+    <div class="login-main">
+      <section class="login-pitch">
+        <div data-logo></div>
+        <div class="hero-badge"><span></span> Acesso à Garagem & Engenharia</div>
+        <h1>Entre no <em>Gear Nest</em> e salve sua garagem.</h1>
+        <p>
+          Acesse sua conta para explorar supercarros, personalizar suas cartas colecionáveis com fotos reais, comparar métricas de performance e navegar pela evolução dos motores.
+        </p>
+        <div class="login-perks">
+          <div class="login-perk"><b>01</b> Sessão mantida automaticamente mesmo após recarregar a página.</div>
+          <div class="login-perk"><b>02</b> Suas cartas editadas e fotos ficam vinculadas ao seu navegador.</div>
+          <div class="login-perk"><b>03</b> Barra lateral de acessibilidade completa disponível em todas as telas.</div>
+        </div>
+      </section>
+
+      <section class="login-card" aria-labelledby="auth-heading">
+        <div class="login-tabs" role="tablist">
+          <button type="button" class="login-tab active" id="tab-login" role="tab" aria-selected="true">Entrar</button>
+          <button type="button" class="login-tab" id="tab-register" role="tab" aria-selected="false">Criar Conta</button>
+        </div>
+
+        <h2 id="auth-heading">Bem-vindo de volta</h2>
+        <p class="login-sub" id="auth-subtitle">Informe seu e-mail válido e senha (mínimo 6 dígitos) para entrar.</p>
+
+        <form class="auth-form" id="auth-form" novalidate>
+          <div class="auth-field" id="field-name-wrap" hidden>
+            <label for="auth-name">Nome ou Apelido de Piloto</label>
+            <input type="text" id="auth-name" class="auth-input" placeholder="Ex: Ayrton Senna" autocomplete="name">
+            <span class="auth-hint" id="hint-name"></span>
+          </div>
+
+          <div class="auth-field">
+            <label for="auth-email">E-mail</label>
+            <input type="email" id="auth-email" class="auth-input" placeholder="piloto@dominio.com" autocomplete="email" required>
+            <span class="auth-hint" id="hint-email">Exige formato completo (ex: nome@dominio.com)</span>
+          </div>
+
+          <div class="auth-field">
+            <label for="auth-password">
+              <span>Senha</span>
+              <span id="pwd-counter">0 / 6 dígitos</span>
+            </label>
+            <div class="auth-input-wrap">
+              <input type="password" id="auth-password" class="auth-input" placeholder="Mínimo de 6 caracteres" autocomplete="current-password" required style="padding-right: 76px;">
+              <button type="button" class="auth-eye-btn" id="toggle-pwd-btn">Mostrar</button>
+            </div>
+            <span class="auth-hint" id="hint-password">A senha deve conter pelo menos 6 dígitos.</span>
+          </div>
+
+          <div class="auth-remember">
+            <label>
+              <input type="checkbox" id="auth-keep" checked>
+              Manter conectado
+            </label>
+          </div>
+
+          <div class="auth-banner-error" id="auth-error-box" hidden></div>
+
+          <button type="submit" class="btn-primary" id="auth-submit-btn">Entrar no Gear Nest →</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VISÃO 1: PÁGINA INICIAL (Landing Page)
+       ========================================================================== -->
+  <div id="view-home" data-view="home" hidden>
+    <header class="top-nav">
+      <a href="#inicio" class="brand-link" aria-label="Gear Nest Início" onclick="goHome(event)">
+        <span data-logo></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#carrossel">Carrossel</a>
+        <a href="#proposito">O Hub</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#comparador" onclick="goComparador(event)">Comparador</a>
+        <a href="#timeline" onclick="goTimeline(event)">Linha do Tempo</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="user-pill" title="Usuário conectado"><span class="user-pill-dot"></span><span data-user-badge>Piloto</span></span>
+        <button class="btn-theme theme-toggle" type="button">Tema</button>
+        <a href="#timeline" class="btn-secondary" onclick="goTimeline(event)">Linha do Tempo</a>
+        <a href="#comparador" class="btn-secondary" onclick="goComparador(event)">Comparador</a>
+        <a href="#cartas" class="btn-primary" onclick="goCartas(event)">Garagem →</a>
+        <button class="btn-theme" type="button" onclick="logoutUser()">Sair</button>
+      </div>
+    </header>
+
+    <!-- TOPO DA PÁGINA: LOGO GRANDE + CARROSSEL 3D COVERFLOW AMPLIADO -->
+    <section class="top-showcase" id="inicio">
+      <div class="top-logo-hero">
+        <div data-logo></div>
+        <p class="top-logo-subtitle"><b>GearNest</b>: o hub definitivo para a sua paixão por carros</p>
+      </div>
+
+      <div id="carrossel">
+        <div class="coverflow-stage" id="stage" aria-roledescription="carrossel"></div>
+
+        <div class="carousel-footer-bar">
+          <span class="scroll-hint">Use o scroll sobre o carro central ou clique nas laterais</span>
+          <div class="cf-dots" id="cf-dots"></div>
+          <div class="carousel-controls">
+            <button class="c-btn" id="prevBtn" type="button" aria-label="Anterior">←</button>
+            <button class="c-btn" id="nextBtn" type="button" aria-label="Próximo">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APRESENTAÇÃO, PROPÓSITO E FUNCIONALIDADES -->
+    <section class="hub-section" id="proposito">
+      <div class="hub-intro reveal">
+        <div class="hero-badge"><span></span> Plataforma Automotiva em Evolução</div>
+        <h1>O universo automotivo reunido em <em>um só lugar</em>.</h1>
+        <p>
+          Um espaço feito para entusiastas explorarem fichas técnicas, histórias marcantes e raridades do mundo automotivo — dos clássicos populares de rua aos hipercarros mais exclusivos já construídos.
+        </p>
+        <div class="hero-cta">
+          <a href="#cartas" class="btn-primary" onclick="goCartas(event)">Explorar Cartas Colecionáveis →</a>
+          <a href="#funcionalidades" class="btn-secondary">Ver Funcionalidades</a>
+        </div>
+      </div>
+
+      <div class="purpose-box reveal">
+        <div>
+          <h2>Nosso propósito</h2>
+          <p>
+            O <strong>Gear Nest</strong> nasceu com o objetivo de centralizar a cultura automotiva em um só lugar: organizado, visual e direto ao ponto. Estamos construindo o hub módulo por módulo, começando pela experiência interativa de coleção e catalogação de veículos a combustão e elétricos.
+          </p>
+        </div>
+        <a href="#cartas" class="btn-secondary" onclick="goCartas(event)">Ir para a coleção</a>
+      </div>
+
+      <div id="funcionalidades">
+        <div class="section-head">
+          <h2>Funcionalidades do Hub</h2>
+          <p>Confira o que já está no ar e o que está na linha de montagem.</p>
+        </div>
+
+        <div class="features-grid">
+          <a href="#cartas" class="feat-card active reveal" onclick="goCartas(event)">
+            <span class="feat-status live">● Disponível agora</span>
+            <h3>Garagem de Cartas Colecionáveis</h3>
+            <p>
+              Explore 64 cartas divididas entre <strong>Combustão</strong> e <strong>Elétricos</strong>, organizadas em 4 níveis de raridade (Comum, Raro, Épico e Lendário). Pesquise modelos, inspecione fichas técnicas completas e faça upload das suas próprias fotos em cada carta.
+            </p>
+            <div class="feat-cta">Acessar cartas agora <span>→</span></div>
+          </a>
+
+          <a href="#comparador" class="feat-card active reveal" onclick="goComparador(event)">
+            <span class="feat-status live">● Disponível agora</span>
+            <h3>Comparador de Performance</h3>
+            <p>
+              Digite o nome de qualquer modelo para o sistema identificar automaticamente o carro e comparar potência, torque, peso, velocidade máxima e aceleração 0–100 km/h lado a lado.
+            </p>
+            <div class="feat-cta">Comparar carros agora <span>→</span></div>
+          </a>
+
+          <a href="#timeline" class="feat-card active reveal" onclick="goTimeline(event)">
+            <span class="feat-status live">● Disponível agora</span>
+            <h3>Linha do Tempo Automotiva</h3>
+            <p>
+              Viaje pelas décadas e descubra as grandes revoluções de motorização — do primeiro motor a combustão de 1886 aos turbos, comandos variáveis, híbridos de F1 e motores elétricos extremos.
+            </p>
+            <div class="feat-cta">Explorar evolução dos motores <span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div data-logo></div>
+          <div class="footer-copy">
+            <strong>Gear Nest</strong><br>
+            O hub definitivo para a sua paixão por carros.
+          </div>
+        </div>
+        <a href="#cartas" class="btn-primary" onclick="goCartas(event)">Entrar na Garagem →</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       VISÃO 2: GARAGEM DE CARTAS COLECIONÁVEIS
+       ========================================================================== -->
+  <div id="view-cartas" data-view="cartas" hidden>
+    <div class="app">
+      <nav class="side" aria-label="Classes" id="side"></nav>
+      <header class="top">
+        <a href="#inicio" class="logo-home-link" title="Voltar para a página inicial" onclick="goHome(event)">
+          <h1 id="top-logo" data-logo></h1>
+        </a>
+        <p class="tagline"><b>GearNest</b>: o hub definitivo para a sua paixão por carros</p>
+        <input id="q" type="search" placeholder="Buscar carro, país, ano ou classe" aria-label="Buscar">
+        <button class="theme" id="reset-all-cards-btn" type="button">Resetar Todas Categorias</button>
+        <button class="theme" type="button" onclick="goHome(event)">← Voltar ao Início</button>
+        <button class="theme theme-toggle" id="theme" type="button">Tema</button>
+        <button class="theme" type="button" onclick="logoutUser()">Sair</button>
+      </header>
+      <main id="main"></main>
+    </div>
+
+    <div class="ov" id="ov" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+        <button class="close" id="close" type="button">Fechar</button>
+        <div id="mc" style="display:contents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VISÃO 3: COMPARADOR DE PERFORMANCE INTELIGENTE
+       ========================================================================== -->
+  <div id="view-comparador" data-view="comparador" hidden>
+    <header class="top-nav">
+      <a href="#inicio" class="brand-link" aria-label="Gear Nest Início" onclick="goHome(event)">
+        <span data-logo></span>
+      </a>
+      <div class="nav-actions">
+        <span class="user-pill"><span class="user-pill-dot"></span><span data-user-badge>Piloto</span></span>
+        <button class="btn-theme" type="button" onclick="goHome(event)">← Voltar ao Início</button>
+        <button class="btn-theme" type="button" onclick="goCartas(event)">Garagem de Cartas</button>
+        <button class="btn-theme theme-toggle" type="button">Tema</button>
+        <button class="btn-theme" type="button" onclick="logoutUser()">Sair</button>
+      </div>
+    </header>
+
+    <div class="comp-wrap">
+      <div class="comp-header">
+        <div class="hero-badge"><span></span> Reconhecimento Inteligente por Nome</div>
+        <h1>Comparador de Performance</h1>
+        <p>Digite o nome ou apelido de dois carros (ex: <b>GT-R R35</b>, <b>LaFerrari</b>, <b>Jesko</b>, <b>Supra MK5</b>, <b>Chiron</b>) para identificá-los e comparar cada número lado a lado.</p>
+      </div>
+
+      <div class="comp-selectors">
+        <div class="car-picker">
+          <div class="picker-label">
+            <span>Carro A (Laranja)</span>
+            <span class="picker-status" id="status-a">Identificado</span>
+          </div>
+          <input type="text" id="input-car-a" class="picker-input" placeholder="Digite o nome do 1º carro..." autocomplete="off">
+          <div class="picker-suggestions" id="sug-a" hidden></div>
+        </div>
+
+        <div class="vs-badge">VS</div>
+
+        <div class="car-picker">
+          <div class="picker-label">
+            <span>Carro B (Azul)</span>
+            <span class="picker-status" id="status-b">Identificado</span>
+          </div>
+          <input type="text" id="input-car-b" class="picker-input" placeholder="Digite o nome do 2º carro..." autocomplete="off">
+          <div class="picker-suggestions" id="sug-b" hidden></div>
+        </div>
+      </div>
+
+      <div class="comp-cards" id="comp-cards"></div>
+      <div class="comp-metrics" id="comp-metrics"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VISÃO 4: LINHA DO TEMPO AUTOMOTIVA (REVOLUÇÕES DE MOTORIZAÇÃO)
+       ========================================================================== -->
+  <div id="view-timeline" data-view="timeline" hidden>
+    <header class="top-nav">
+      <a href="#inicio" class="brand-link" aria-label="Gear Nest Início" onclick="goHome(event)">
+        <span data-logo></span>
+      </a>
+      <div class="nav-actions">
+        <span class="user-pill"><span class="user-pill-dot"></span><span data-user-badge>Piloto</span></span>
+        <button class="btn-theme" type="button" onclick="goHome(event)">← Voltar ao Início</button>
+        <button class="btn-theme" type="button" onclick="goComparador(event)">Comparador</button>
+        <button class="btn-theme" type="button" onclick="goCartas(event)">Garagem de Cartas</button>
+        <button class="btn-theme theme-toggle" type="button">Tema</button>
+        <button class="btn-theme" type="button" onclick="logoutUser()">Sair</button>
+      </div>
+    </header>
+
+    <div class="tl-wrap">
+      <div class="tl-header">
+        <div class="hero-badge"><span></span> Evolução da Engenharia Mecânica & Elétrica</div>
+        <h1>Linha do Tempo das Motorizações</h1>
+        <p>Das primeiras explosões em monocilíndricos de 0,75 cv aos conjuntos híbridos de Fórmula 1 e motores elétricos de fluxo axial acima de 1.500 cv: navegue horizontalmente pelos marcos que redefiniram como os carros se movem.</p>
+      </div>
+
+      <div class="tl-controls-bar">
+        <div class="tl-filters" id="tl-filters" role="group" aria-label="Filtrar eras de motorização"></div>
+        <div class="tl-nav-btns">
+          <span class="scroll-hint">Arraste ou use o scroll para navegar →</span>
+          <button class="c-btn" id="tl-prev" type="button" aria-label="Rolar para esquerda">←</button>
+          <button class="c-btn" id="tl-next" type="button" aria-label="Rolar para direita">→</button>
+        </div>
+      </div>
+
+      <div class="timeline-scroller" id="timeline-scroller">
+        <div class="timeline-track" id="timeline-track"></div>
+      </div>
+    </div>
+
+    <!-- MODAL DE DETALHES DA ETAPA DA LINHA DO TEMPO -->
+    <div class="ov" id="tl-ov" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tl-mt">
+        <button class="close" id="tl-close" type="button">Fechar</button>
+        <div id="tl-mc" style="display:contents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       BARRA LATERAL FLUTUANTE, RETRÁTIL E ARRASTÁVEL DE ACESSIBILIDADE
+       ========================================================================== -->
+  <aside class="a11y-dock is-collapsed" id="a11y-dock" aria-label="Menu de Acessibilidade">
+    <div class="a11y-header" id="a11y-drag-handle" title="Arraste para mover a barra de acessibilidade">
+      <button type="button" class="a11y-toggle-btn" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-panel" title="Abrir ou recolher Acessibilidade">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="4.5" r="2"/>
+          <path d="M4.5 9.5h15"/>
+          <path d="M12 9.5v5.5"/>
+          <path d="M8.5 21l3.5-6 3.5 6"/>
+        </svg>
+        <span class="a11y-title-text">Acessibilidade</span>
+      </button>
+      <span class="a11y-drag-grip" aria-hidden="true">⋮⋮</span>
+    </div>
+
+    <div class="a11y-panel" id="a11y-panel" hidden>
+      <!-- Zoom da Página -->
+      <div class="a11y-group">
+        <div class="a11y-label">
+          <span>Zoom da Página</span>
+          <strong id="a11y-zoom-val">100%</strong>
+        </div>
+        <div class="a11y-btn-row">
+          <button type="button" class="a11y-btn" id="a11y-zoom-out" aria-label="Diminuir zoom">−</button>
+          <button type="button" class="a11y-btn" id="a11y-zoom-reset">100%</button>
+          <button type="button" class="a11y-btn" id="a11y-zoom-in" aria-label="Aumentar zoom">+</button>
+        </div>
+      </div>
+
+      <!-- Tamanho da Fonte -->
+      <div class="a11y-group">
+        <div class="a11y-label">
+          <span>Tamanho da Fonte</span>
+          <strong id="a11y-font-val">100%</strong>
+        </div>
+        <div class="a11y-btn-row">
+          <button type="button" class="a11y-btn" id="a11y-font-dec" aria-label="Diminuir fonte">A−</button>
+          <button type="button" class="a11y-btn" id="a11y-font-reset">A</button>
+          <button type="button" class="a11y-btn" id="a11y-font-inc" aria-label="Aumentar fonte">A+</button>
+        </div>
+      </div>
+
+      <!-- Modo Daltonismo -->
+      <div class="a11y-group">
+        <label class="a11y-label" for="a11y-colorblind">
+          <span>Modo Daltonismo</span>
+        </label>
+        <select id="a11y-colorblind" class="a11y-select">
+          <option value="none">Padrão (Sem filtro)</option>
+          <option value="protanopia">Protanopia (Vermelho)</option>
+          <option value="deuteranopia">Deuteranopia (Verde)</option>
+          <option value="tritanopia">Tritanopia (Azul/Amarelo)</option>
+          <option value="achromatopsia">Acromatopsia (Monocromático)</option>
+        </select>
+      </div>
+
+      <!-- Pesquisa e Destaque de Palavras-Chave -->
+      <div class="a11y-group">
+        <div class="a11y-label">
+          <span>Destacar Palavra-Chave</span>
+          <small id="a11y-search-count">0</small>
+        </div>
+        <div class="a11y-search-box">
+          <input type="text" id="a11y-search-input" class="a11y-input" placeholder="Buscar palavra na tela..." autocomplete="off">
+          <button type="button" class="a11y-clear-btn" id="a11y-search-clear" title="Limpar destaque" aria-label="Limpar destaque">✕</button>
+        </div>
+      </div>
+
+      <button type="button" class="a11y-reset-all" id="a11y-reset-all">Restaurar Padrões</button>
+    </div>
+  </aside>
+
+  <!-- Filtros SVG científicos para simulação/adaptação de Daltonismo -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="cb-protanopia">
+        <feColorMatrix type="matrix" values="0.567,0.433,0,0,0 0.558,0.442,0,0,0 0,0.242,0.758,0,0 0,0,0,1,0"/>
+      </filter>
+      <filter id="cb-deuteranopia">
+        <feColorMatrix type="matrix" values="0.625,0.375,0,0,0 0.7,0.3,0,0,0 0,0.3,0.7,0,0 0,0,0,1,0"/>
+      </filter>
+      <filter id="cb-tritanopia">
+        <feColorMatrix type="matrix" values="0.95,0.05,0,0,0 0,0.433,0.567,0,0 0,0.475,0.525,0,0 0,0,0,1,0"/>
+      </filter>
+      <filter id="cb-achromatopsia">
+        <feColorMatrix type="matrix" values="0.299,0.587,0.114,0,0 0.299,0.587,0.114,0,0 0.299,0.587,0.114,0,0 0,0,0,1,0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
